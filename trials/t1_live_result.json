@@ -1,0 +1,192 @@
+{
+ "passed": 30,
+ "total": 30,
+ "results": [
+  {
+   "name": "sampleSize 与 statsmodels 一致（5% 基线、+10%）",
+   "pass": true,
+   "info": 31218
+  },
+  {
+   "name": "z 值与 statsmodels 差 < 0.01：TheHOTH 极简首页",
+   "pass": true,
+   "info": [
+    12.378456235616223,
+    12.378
+   ]
+  },
+  {
+   "name": "p 值显著性结论一致：TheHOTH 极简首页",
+   "pass": true,
+   "info": [
+    0,
+    3.4185512721673903e-35
+   ]
+  },
+  {
+   "name": "功效与 statsmodels 差 < 0.02：TheHOTH 极简首页",
+   "pass": true,
+   "info": [
+    1,
+    1
+   ]
+  },
+  {
+   "name": "z 值与 statsmodels 差 < 0.01：BetterWorld ",
+   "pass": true,
+   "info": [
+    3.84769859435883,
+    3.848
+   ]
+  },
+  {
+   "name": "p 值显著性结论一致：BetterWorld ",
+   "pass": true,
+   "info": [
+    0.00011927621817653389,
+    0.00011923261545860824
+   ]
+  },
+  {
+   "name": "功效与 statsmodels 差 < 0.02：BetterWorld ",
+   "pass": true,
+   "info": [
+    0.9738853331053954,
+    0.973
+   ]
+  },
+  {
+   "name": "z 值与 statsmodels 差 < 0.01：Fontana Cand",
+   "pass": true,
+   "info": [
+    1.265719316012303,
+    1.266
+   ]
+  },
+  {
+   "name": "p 值显著性结论一致：Fontana Cand",
+   "pass": true,
+   "info": [
+    0.20561372786747412,
+    0.2056135902968509
+   ]
+  },
+  {
+   "name": "功效与 statsmodels 差 < 0.02：Fontana Cand",
+   "pass": true,
+   "info": [
+    0.24453315241866042,
+    0.238
+   ]
+  },
+  {
+   "name": "非法输入返回错误",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "49 条案例分级 A1/B5/C42/D1",
+   "pass": true,
+   "info": {
+    "C": 42,
+    "B": 5,
+    "A": 1,
+    "D": 1
+   }
+  },
+  {
+   "name": "无样本量的 A/B 降为 C 并给出理由",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "测试天数低于阈值时降级",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "CSV 带 BOM、表头和 49 行",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "页面加载后表格有 49 行",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "筛选 B 级剩 5 行",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "筛选「无障碍」剩 6 行",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "关键词「表单」有结果",
+   "pass": true,
+   "info": 5
+  },
+  {
+   "name": "详情显示 7 字段与引用句",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "导出 CSV 只含选中的 2 条",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "导出 Markdown 含等级与未核验声明",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "A/B 复算：Fontana 示例判为不显著",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "A/B 复算：TheHOTH 示例判为显著",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "样本量计算显示 31,218",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "自建案例加入后共 50 行",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "刷新后自建案例仍在（localStorage）",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "删除自建案例后回到 49 行",
+   "pass": true,
+   "info": null
+  },
+  {
+   "name": "3 张 AI 插图都已加载",
+   "pass": true,
+   "info": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "name": "页面无脚本错误",
+   "pass": true,
+   "info": []
+  }
+ ]
+}
