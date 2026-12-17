@@ -1,0 +1,67 @@
+{
+ "gbstats": "0.8.0",
+ "statsmodels": "0.15.0",
+ "cases": [
+  {
+   "case": "TheHOTH 极简首页（对话称约3000访客/30天，假设均分 1500/1500）",
+   "conv": [
+    21,
+    197
+   ],
+   "n": [
+    1500,
+    1500
+   ],
+   "gbstats_rel_lift": 8.381,
+   "gbstats_ci": [
+    4.2113,
+    12.5506
+   ],
+   "gbstats_p": 8.377206399856618e-05,
+   "statsmodels_z": 12.378,
+   "statsmodels_p": 3.4185512721673903e-35,
+   "power": 1.0
+  },
+  {
+   "case": "BetterWorld 移除首屏邮箱字段（对话未给样本量，假设 800/800）",
+   "conv": [
+    41,
+    82
+   ],
+   "n": [
+    800,
+    800
+   ],
+   "gbstats_rel_lift": 1.0,
+   "gbstats_ci": [
+    0.2757,
+    1.7243
+   ],
+   "gbstats_p": 0.006843283528514599,
+   "statsmodels_z": 3.848,
+   "statsmodels_p": 0.00011923261545860824,
+   "power": 0.973
+  },
+  {
+   "case": "Fontana Candle 改版（对话未给样本量，假设 5000/5000）",
+   "conv": [
+    244,
+    272
+   ],
+   "n": [
+    5000,
+    5000
+   ],
+   "gbstats_rel_lift": 0.1148,
+   "gbstats_ci": [
+    -0.0729,
+    0.3024
+   ],
+   "gbstats_p": 0.23067033558401517,
+   "statsmodels_z": 1.266,
+   "statsmodels_p": 0.2056135902968509,
+   "power": 0.238
+  }
+ ],
+ "n_per_arm_for_5pct_base_10pct_lift": 31218
+}

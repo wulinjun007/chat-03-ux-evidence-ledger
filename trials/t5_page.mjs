@@ -1,0 +1,23 @@
+// t5：axe（WCAG 2.1 AA）、390px 横向溢出、脚本错误、对外请求。用法：BASE=... OUT=... node t5_page.mjs
+import { chromium } from 'playwright-core';
+import fs from 'fs';
+import { createRequire } from 'module';
+const require = createRequire(import.meta.url);
+const axeSrc = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
+const BASE = process.env.BASE; const host = new URL(BASE).host;
+const b = await chromium.launch({ executablePath: process.env.CHROME });
+const p = await b.newPage({ viewport: { width: 390, height: 844 } });
+const errs = [], ext = [];
+p.on('pageerror', e => errs.push(String(e)));
+p.on('request', r => { const u = r.url(); if (!u.startsWith('data:') && !u.startsWith('blob:') && new URL(u).host !== host) ext.push(u); });
+await p.goto(BASE, { waitUntil: 'networkidle' });
+const sw = await p.evaluate(() => document.documentElement.scrollWidth);
+await p.screenshot({ path: 'shot-mobile.png' });
+await p.setViewportSize({ width: 1280, height: 900 });
+await p.addScriptTag({ content: axeSrc });
+const ax = await p.evaluate(async () => { const r = await axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] } }); return { v: r.violations.map(v => ({ id: v.id, n: v.nodes.length, t: v.nodes.slice(0, 2).map(n => n.target.join(' ')) })), passes: r.passes.length }; });
+await b.close();
+const out = { axeViolations: ax.v.length, axeDetail: ax.v, axePasses: ax.passes, overflow: sw > 390 ? 'scrollWidth ' + sw : '无（390）', pageErrors: errs.length, errs, external: ext.length, ext };
+out.pass = out.axeViolations === 0 && sw <= 390 && errs.length === 0 && ext.length === 0;
+fs.writeFileSync(process.env.OUT || 't5_result.json', JSON.stringify(out, null, 1));
+console.log(JSON.stringify(out).slice(0, 1500));

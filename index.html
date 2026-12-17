@@ -1,0 +1,830 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>改版证据账本 · 产品改版 / 转化 / 注册 / 设计系统 / 无障碍案例证据库</title>
+<meta name="description" content="49 条公开改版案例按 7 字段结构化、A–D 分级，附 A/B 复算器与样本量计算器。数据来自用户 Grok 对话，未独立核验。">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#tool">跳到工具</a>
+<header class="mast">
+  <div class="mast-top"><span>第 1 卷 · 第 3 期</span><span>2026 年 12 月 17 日</span><span>对话 03</span></div>
+  <h1>改版证据账本</h1>
+  <p class="mast-sub">产品改版、转化率、注册流程、设计系统与无障碍改造的公开案例：逐条拆字段、分等级、可复算</p>
+  <nav class="toc" aria-label="目录"><a href="#s01">01 方案</a><a href="#s02">02 AI 思维</a><a href="#s03">03 仓库</a><a href="#s04">04 第一性</a><a href="#tool">05 工具</a><a href="#s06">06 放大</a><a href="#s07">07 风险</a><a href="#s08">08 模型</a><a href="#s09">09 去 AI 味</a><a href="#verify">10 验证</a></nav>
+</header>
+<main>
+<section class="abstract" aria-label="摘要">
+  <div class="abs-text">
+    <h2 class="kicker">摘要</h2>
+    <p><b>背景</b>　做改版提案时，常被问「别人改了提升多少」。公开案例很多，可信度差别很大。</p>
+    <p><b>材料</b>　用户 Grok 对话整理的 49 条有前后数据的案例（全部未独立核验）。</p>
+    <p><b>方法</b>　每条拆成 7 个字段；按来源类型分 A–D 四级，缺样本量、测试过短自动降级；提供 A/B 复算与样本量计算。</p>
+    <p><b>结果</b>　A 级 1 条、B 级 5 条、C 级 42 条、D 级 1 条。42 条只有企业或代理自述。基线 5% 想测出相对 +10%，每组要 31,218 人。</p>
+    <p><b>结论</b>　大多数「+50% 以上」的案例只能当灵感，不能当预期。</p>
+  </div>
+  <figure class="hero"><img data-img="hero" alt="插图：放大镜压在两张网页线框图上，旁边有直尺和卡片（AI 生成）" width="960" height="540"><figcaption>图 1　改版前后对照（<span class="ai">AI 生成</span>）</figcaption></figure>
+</section>
+<article class="paper">
+<blockquote>
+<p>来源对话：Grok「全球产品优化案例数据提取」。对话里的 49 条案例数据全部标「来源：用户 Grok 对话，未独立核验」；本站没有逐条打开原始案例页。价格与阈值均为建议值，推断均标「推断」。</p>
+</blockquote>
+<h2 id="s01">01 方案</h2>
+<h3>专家 4 问</h3>
+<ol>
+<li><strong>这个证据库是给谁在什么时刻用的？</strong> 给做体验咨询 / 改版提案的人，在写「为什么值得改」那一页时用。客户问「有没有别人做过、提升多少」，要能在 2 分钟内给出一条带来源类型和可信度的引用。</li>
+<li><strong>「有前后数据」够不够？</strong> 不够。对话里 49 条有 42 条是企业或代理自述，只有 1 条是严格随机对照（Figma Make，100 人）。真正稀缺的不是案例数量，而是「每条能被信到什么程度」的标注。</li>
+<li><strong>最容易出事的地方在哪？</strong> 把厂商案例页上的 +99%、+107% 原样放进提案。这类大幅提升多来自高摩擦起点，换到成熟产品会严重缩水；样本量不公开时甚至无法判断是不是噪声。本站 t3 用 statsmodels 算过：基线 5%、想测出相对 +10%，每组要 31,218 人。</li>
+<li><strong>证据库怎么不变成一次性表格？</strong> 每条记录固定 7 个字段（原问题、设计改变、实验方法、样本量、效果指标、时间范围、干扰因素）+ 来源类型 + 证据等级；缺什么就显式写「未公开」，并让工具自动降级。新案例按同一结构追加，旧案例可回头补字段。</li>
+</ol>
+<h3>重写后的需求（①–⑤）</h3>
+<p>① <strong>买家和触发点</strong>：独立体验咨询师、小型设计 / 增长代理、甲方体验负责人。触发点是「要写改版提案 / 立项汇报，需要外部证据」。（推断）</p>
+<p>② <strong>MVP</strong>：一个能直接用的证据账本网页：49 条案例按 7 字段结构化；自动分级 A–D；缺失字段与风险提示；A/B 复算器（输入两组人数和转化数，算提升、p 值、95% 区间、功效）；样本量计算器；勾选导出 CSV / Markdown 引用句。本站就是这个 MVP。</p>
+<p>③ <strong>定价阶梯（建议值）</strong>：免费版 = 本站全部功能；¥99 单次 = 按行业补 20 条并逐条核验原始链接；¥1,500–3,000 / 次 = 为一个提案做证据包（10 条强证据 + 反面证据 + 预期效果区间）；¥8,000+ / 季 = 持续维护行业证据库。全部是建议值，未经市场验证。</p>
+<p>④ <strong>7 天验证</strong>：D1–2 逐条打开 E01–E49 原始页面补链接与日期；D3 把字段完整度 &lt; 50% 的条目找替代来源；D4 发 1 篇「为什么 +107% 不能直接放进提案」的拆解；D5–6 找 3 位做体验咨询的人试用导出功能并记录卡点；D7 看是否有人愿意为「核验过的证据包」付费。阈值建议值：3 人中至少 1 人愿付费再继续。</p>
+<p>⑤ <strong>标题、展示结构、风险</strong>：标题「改版证据账本」；首页先给分级分布和一条反例，再给工具；最大风险是把未核验数据当事实转发——每条导出句都自带来源类型与「未独立核验」。</p>
+<h2 id="s02">02 年薪四档的 AI 思维（推断）</h2>
+<table>
+<thead>
+<tr>
+<th>档位</th>
+<th>怎么用 AI 做这件事</th>
+<th>评估闭环</th>
+<th>对抗检查</th>
+<th>目标函数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>30–80w</td>
+<td>让 AI 搜案例、整理成表</td>
+<td>人工抽查 10% 条目</td>
+<td>问 AI「这条的样本量是多少」，答不出就标未公开</td>
+<td>条目数</td>
+</tr>
+<tr>
+<td>100–300w</td>
+<td>固定 7 字段抽取模板 + 证据分级规则，AI 只填字段不下结论</td>
+<td>每条附原始链接，抽检核对数字一致率</td>
+<td>让另一个模型扮演「客户的数据科学家」逐条挑刺</td>
+<td>可引用条目数 × 平均等级</td>
+</tr>
+<tr>
+<td>500w–千万</td>
+<td>证据库变成产品：按行业 / 指标检索，接客户自己的实验数据做元分析</td>
+<td>把客户上线后的真实结果回填，看库里预测区间命中率</td>
+<td>刻意收集失败案例和负结果，防幸存者偏差</td>
+<td>提案通过率 × 上线后效果命中率</td>
+</tr>
+<tr>
+<td>上亿</td>
+<td>行业级实验登记标准：事前登记假设、指标、样本量，事后强制公布结果</td>
+<td>第三方复现率</td>
+<td>激励不对称审计：厂商案例是否只发成功的</td>
+<td>行业整体决策质量（推断，难量化）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="s03">03 GitHub 仓库调研</h2>
+<p>核验方式：cursor-github connector 读取 getRepository / listCommits；许可证为 NOASSERTION 的另读 LICENSE 原文。全部调用包在 flock /tmp/sidebiz-github.lock 内串行、间隔 ≥1.1 s。核验时间 2026-12-17 下午（上海时间，精确时刻见 raw-info.json 的 queriedAt，UTC）。原始记录：samples/raw-info.json。</p>
+<p>评分：业务适配 40 / 协同 30 / 追踪恢复 20 / 维护许可 10。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>仓库</th>
+<th>★</th>
+<th>许可</th>
+<th>最新提交</th>
+<th>适配</th>
+<th>协同</th>
+<th>追踪</th>
+<th>维护</th>
+<th>总分</th>
+<th>状态</th>
+<th>可借机制</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://github.com/growthbook/growthbook">growthbook/growthbook</a></td>
+<td>8,724</td>
+<td>MIT（主体）+ 企业目录另授权（读 LICENSE 原文）</td>
+<td>d2053c5 2026-12-17</td>
+<td>34</td>
+<td>26</td>
+<td>16</td>
+<td>7</td>
+<td><strong>83</strong></td>
+<td>实测通过</td>
+<td>统计引擎独立成包（gbstats）+ 实验结果归档</td>
+<td>t3：gbstats 0.8.0 复算 3 组案例，与 statsmodels 的结论一致（显著 / 不显著）</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://github.com/dequelabs/axe-core">dequelabs/axe-core</a></td>
+<td>8,033</td>
+<td>MPL-2.0</td>
+<td>2c38c3e 2026-12-15</td>
+<td>30</td>
+<td>26</td>
+<td>16</td>
+<td>9</td>
+<td><strong>81</strong></td>
+<td>实测通过</td>
+<td>规则 ID 对应 WCAG 条款，违规可复现</td>
+<td>t3/t5：对本站 index.html 跑 WCAG 2.1 AA 规则</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://github.com/statsmodels/statsmodels">statsmodels/statsmodels</a></td>
+<td>11,818</td>
+<td>BSD-3-Clause</td>
+<td>211e1c8 2026-12-16</td>
+<td>28</td>
+<td>24</td>
+<td>15</td>
+<td>10</td>
+<td><strong>77</strong></td>
+<td>实测通过</td>
+<td>比例检验 + 功效分析</td>
+<td>t3：基线 5% 测相对 +10%，每组需 31,218 人；本站 JS 计算与之一致</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://github.com/evidence-dev/evidence">evidence-dev/evidence</a></td>
+<td>7,198</td>
+<td>MIT</td>
+<td>83ca1e3 2026-12-17</td>
+<td>30</td>
+<td>24</td>
+<td>12</td>
+<td>9</td>
+<td><strong>75</strong></td>
+<td>源码或文档可见</td>
+<td>SQL + Markdown 生成报告，证据库可版本管理</td>
+<td>适合证据库变大后做可检索报告</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://github.com/mozilla/experimenter">mozilla/experimenter</a></td>
+<td>153</td>
+<td>MPL-2.0</td>
+<td>5badbbd 2026-12-15</td>
+<td>30</td>
+<td>22</td>
+<td>14</td>
+<td>8</td>
+<td><strong>74</strong></td>
+<td>源码或文档可见</td>
+<td>实验上线前登记假设、分支和指标</td>
+<td>「事前登记」是本方向最值得借的机制</td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="https://github.com/zotero/zotero">zotero/zotero</a></td>
+<td>16,221</td>
+<td>AGPL-3.0（读 COPYING 原文）</td>
+<td>f765cae 2026-12-16</td>
+<td>28</td>
+<td>24</td>
+<td>12</td>
+<td>6</td>
+<td><strong>70</strong></td>
+<td>源码或文档可见</td>
+<td>引用元数据 + 网页快照</td>
+<td>原始案例页下线时靠快照留证；AGPL，不复制代码</td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="https://github.com/GoogleChrome/lighthouse">GoogleChrome/lighthouse</a></td>
+<td>31,384</td>
+<td>Apache-2.0</td>
+<td>4e27b45 2026-12-17</td>
+<td>22</td>
+<td>22</td>
+<td>14</td>
+<td>10</td>
+<td><strong>68</strong></td>
+<td>源码或文档可见</td>
+<td>改版前后性能 / 可访问性分数可复现</td>
+<td>可给每条改版案例补「前后速度」字段</td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="https://github.com/PostHog/posthog">PostHog/posthog</a></td>
+<td>41,601</td>
+<td>MIT（主体）+ ee/ 目录另授权（读 LICENSE 原文）</td>
+<td>91bf421 2026-12-09</td>
+<td>24</td>
+<td>24</td>
+<td>12</td>
+<td>6</td>
+<td><strong>66</strong></td>
+<td>源码或文档可见</td>
+<td>埋点 + 实验 + 录屏一体</td>
+<td>主体 MIT，ee/ 另授权</td>
+</tr>
+<tr>
+<td>9</td>
+<td><a href="https://github.com/spotify/confidence">spotify/confidence</a></td>
+<td>318</td>
+<td>Apache-2.0</td>
+<td>0f12dd3 2026-02-26</td>
+<td>26</td>
+<td>20</td>
+<td>12</td>
+<td>7</td>
+<td><strong>65</strong></td>
+<td>源码或文档可见</td>
+<td>多指标校正与方差缩减</td>
+<td>最近提交 2026-02，更新放缓</td>
+</tr>
+<tr>
+<td>10</td>
+<td><a href="https://github.com/pa11y/pa11y">pa11y/pa11y</a></td>
+<td>4,615</td>
+<td>LGPL-3.0</td>
+<td>5c3b418 2026-11-01</td>
+<td>22</td>
+<td>22</td>
+<td>14</td>
+<td>7</td>
+<td><strong>65</strong></td>
+<td>源码或文档可见</td>
+<td>命令行批量跑无障碍检查</td>
+<td>LGPL-3.0</td>
+</tr>
+<tr>
+<td>11</td>
+<td><a href="https://github.com/alphagov/govuk-frontend">alphagov/govuk-frontend</a></td>
+<td>1,491</td>
+<td>MIT</td>
+<td>a773f71 2026-12-15</td>
+<td>22</td>
+<td>20</td>
+<td>10</td>
+<td>10</td>
+<td><strong>62</strong></td>
+<td>源码或文档可见</td>
+<td>组件附研究记录与无障碍审计</td>
+<td>设计系统类证据的「好样子」</td>
+</tr>
+<tr>
+<td>12</td>
+<td><a href="https://github.com/Flagsmith/flagsmith">Flagsmith/flagsmith</a></td>
+<td>10,597</td>
+<td>BSD-3-Clause</td>
+<td>d2da250 2026-12-15</td>
+<td>18</td>
+<td>22</td>
+<td>14</td>
+<td>8</td>
+<td><strong>62</strong></td>
+<td>源码或文档可见</td>
+<td>功能开关 + 分组发布</td>
+<td>实验落地工具，非证据库本身</td>
+</tr>
+<tr>
+<td>13</td>
+<td><a href="https://github.com/open-feature/flagd">open-feature/flagd</a></td>
+<td>1,037</td>
+<td>Apache-2.0</td>
+<td>5d1c239 2026-12-14</td>
+<td>16</td>
+<td>22</td>
+<td>14</td>
+<td>9</td>
+<td><strong>61</strong></td>
+<td>源码或文档可见</td>
+<td>厂商中立的功能开关标准</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>14</td>
+<td><a href="https://github.com/Unleash/unleash">Unleash/unleash</a></td>
+<td>14,395</td>
+<td>AGPL-3.0</td>
+<td>f15d2f5 2026-12-16</td>
+<td>18</td>
+<td>22</td>
+<td>14</td>
+<td>6</td>
+<td><strong>60</strong></td>
+<td>源码或文档可见</td>
+<td>灰度发布与回滚</td>
+<td>AGPL-3.0</td>
+</tr>
+<tr>
+<td>15</td>
+<td><a href="https://github.com/carbon-design-system/carbon">carbon-design-system/carbon</a></td>
+<td>9,701</td>
+<td>Apache-2.0</td>
+<td>7f39a00 2026-12-16</td>
+<td>20</td>
+<td>20</td>
+<td>10</td>
+<td>10</td>
+<td><strong>60</strong></td>
+<td>源码或文档可见</td>
+<td>设计系统组件与采用度</td>
+<td>对话 E42 引用了 Carbon 相关数字，但本站未核验</td>
+</tr>
+<tr>
+<td>16</td>
+<td><a href="https://github.com/primer/react">primer/react</a></td>
+<td>3,958</td>
+<td>MIT</td>
+<td>4520264 2026-12-16</td>
+<td>18</td>
+<td>20</td>
+<td>10</td>
+<td>10</td>
+<td><strong>58</strong></td>
+<td>源码或文档可见</td>
+<td>设计系统组件 + 无障碍测试</td>
+<td></td>
+</tr>
+<tr>
+<td>17</td>
+<td><a href="https://github.com/adobe/react-spectrum">adobe/react-spectrum</a></td>
+<td>16,143</td>
+<td>Apache-2.0</td>
+<td>1f14b1a 2026-12-17</td>
+<td>18</td>
+<td>20</td>
+<td>10</td>
+<td>10</td>
+<td><strong>58</strong></td>
+<td>源码或文档可见</td>
+<td>ARIA 行为与样式分离</td>
+<td></td>
+</tr>
+<tr>
+<td>18</td>
+<td><a href="https://github.com/w3c/wcag">w3c/wcag</a></td>
+<td>1,546</td>
+<td>W3C 文档许可（读 LICENSE.md 原文）</td>
+<td>0d5a559 2026-12-16</td>
+<td>20</td>
+<td>18</td>
+<td>8</td>
+<td>8</td>
+<td><strong>54</strong></td>
+<td>源码或文档可见</td>
+<td>WCAG 条款原文与理解文档</td>
+<td>无障碍案例的判定依据</td>
+</tr>
+<tr>
+<td>19</td>
+<td><a href="https://github.com/facebookarchive/planout">facebookarchive/planout</a>（已归档）</td>
+<td>1,682</td>
+<td>BSD（读 LICENSE 原文）</td>
+<td>eee7647 2020-04-19</td>
+<td>18</td>
+<td>18</td>
+<td>8</td>
+<td>3</td>
+<td><strong>47</strong></td>
+<td>源码或文档可见</td>
+<td>用哈希做可复现的实验分组</td>
+<td>已归档，最近提交 2020-04</td>
+</tr>
+</tbody>
+</table>
+<p>每仓一张中文 SVG：<a href="media/repos/01.svg">01</a>、<a href="media/repos/02.svg">02</a>、<a href="media/repos/03.svg">03</a>、<a href="media/repos/04.svg">04</a>、<a href="media/repos/05.svg">05</a>、<a href="media/repos/06.svg">06</a>、<a href="media/repos/07.svg">07</a>、<a href="media/repos/08.svg">08</a>、<a href="media/repos/09.svg">09</a>、<a href="media/repos/10.svg">10</a>、<a href="media/repos/11.svg">11</a>、<a href="media/repos/12.svg">12</a>、<a href="media/repos/13.svg">13</a>、<a href="media/repos/14.svg">14</a>、<a href="media/repos/15.svg">15</a>、<a href="media/repos/16.svg">16</a>、<a href="media/repos/17.svg">17</a>、<a href="media/repos/18.svg">18</a>、<a href="media/repos/19.svg">19</a></p>
+<p><figure class="fig"><img alt="三分支图：正常、超时、人工退回" src="media/branches.svg" width="680" height="470" loading="lazy"><figcaption>图 3　一条案例入库的三条分支（SVG 示意图）</figcaption></figure></p>
+<details class="rcards"><summary>展开 19 张仓库评分卡（SVG）</summary><div class="rgrid"><figure class="rfig"><img src="media/repos/01.svg" alt="growthbook/growthbook 评分卡" width="560" height="260" loading="lazy"></figure><figure class="rfig"><img src="media/repos/02.svg" alt="dequelabs/axe-core 评分卡" width="560" height="260" loading="lazy"></figure><figure class="rfig"><img src="media/repos/03.svg" alt="statsmodels/statsmodels 评分卡" width="560" height="260" loading="lazy"></figure><figure class="rfig"><img src="media/repos/04.svg" alt="evidence-dev/evidence 评分卡" width="560" height="260" loading="lazy"></figure><figure class="rfig"><img src="media/repos/05.svg" alt="mozilla/experimenter 评分卡" width="560" height="260" loading="lazy"></figure><figure class="rfig"><img src="media/repos/06.svg" alt="zotero/zotero 评分卡" width="560" height="260" loading="lazy"></figure><figure class="rfig"><img src="media/repos/07.svg" alt="GoogleChrome/lighthouse 评分卡" width="560" height="260" loading="lazy"></figure><figure class="rfig"><img src="media/repos/08.svg" alt="PostHog/posthog 评分卡" width="560" height="260" loading="lazy"></figure><figure class="rfig"><img src="media/repos/09.svg" alt="spotify/confidence 评分卡" width="560" height="260" loading="lazy"></figure><figure class="rfig"><img src="media/repos/10.svg" alt="pa11y/pa11y 评分卡" width="560" height="260" loading="lazy"></figure><figure class="rfig"><img src="media/repos/11.svg" alt="alphagov/govuk-frontend 评分卡" width="560" height="260" loading="lazy"></figure><figure class="rfig"><img src="media/repos/12.svg" alt="Flagsmith/flagsmith 评分卡" width="560" height="260" loading="lazy"></figure><figure class="rfig"><img src="media/repos/13.svg" alt="open-feature/flagd 评分卡" width="560" height="260" loading="lazy"></figure><figure class="rfig"><img src="media/repos/14.svg" alt="Unleash/unleash 评分卡" width="560" height="260" loading="lazy"></figure><figure class="rfig"><img src="media/repos/15.svg" alt="carbon-design-system/carbon 评分卡" width="560" height="260" loading="lazy"></figure><figure class="rfig"><img src="media/repos/16.svg" alt="primer/react 评分卡" width="560" height="260" loading="lazy"></figure><figure class="rfig"><img src="media/repos/17.svg" alt="adobe/react-spectrum 评分卡" width="560" height="260" loading="lazy"></figure><figure class="rfig"><img src="media/repos/18.svg" alt="w3c/wcag 评分卡" width="560" height="260" loading="lazy"></figure><figure class="rfig"><img src="media/repos/19.svg" alt="facebookarchive/planout 评分卡" width="560" height="260" loading="lazy"></figure></div></details><h3>Top 3 实测</h3>
+<ol>
+<li><strong>GrowthBook（gbstats 0.8.0）— 实测通过</strong>。命令：pip install --no-deps gbstats pydantic numpy scipy pandas；python trials/t3_stats.py。官方包依赖旧版 numpy，在 Python 3.13 上编译失败，改用 --no-deps 搭配现成 numpy 后可用。分组人数是假设值（对话没给）：</li>
+<li>TheHOTH 极简首页（对话称约3000访客/30天，假设均分 1500/1500）：转化 21/1500 vs 197/1500 → gbstats 相对提升 838.1%（95% 区间 421.1%～1255.1%，p=8.38e-05）；statsmodels z=12.38，p=3.42e-35，功效 100%</li>
+<li>BetterWorld 移除首屏邮箱字段（对话未给样本量，假设 800/800）：转化 41/800 vs 82/800 → gbstats 相对提升 100.0%（95% 区间 27.6%～172.4%，p=0.00684）；statsmodels z=3.85，p=0.000119，功效 97%</li>
+<li>Fontana Candle 改版（对话未给样本量，假设 5000/5000）：转化 244/5000 vs 272/5000 → gbstats 相对提升 11.5%（95% 区间 -7.3%～30.2%，p=0.231）；statsmodels z=1.27，p=0.206，功效 24%</li>
+<li><strong>statsmodels 0.15.0 — 实测通过</strong>。同一脚本：基线 5%、目标相对 +10%、α=0.05、功效 0.8 → 每组 31,218 人。本站 lib/evidence-core.js 的 sampleSize 给出同样的数（t1 断言）。结论：Fontana Candle 这类 +11% 的案例，若样本只有几千，大概率测不出来。</li>
+<li><strong>axe-core — 实测通过</strong>。命令：cd trials &amp;&amp; npm i axe-core playwright-core &amp;&amp; node t5_page.mjs。对本站 index.html 跑 WCAG 2.1 AA：0 项违规，32 条规则通过。</li>
+</ol>
+<h3>最值得移植的机制</h3>
+<p><strong>事前登记 + 结果强制回填</strong>（来自 mozilla/experimenter 的实验登记思路，配合 GrowthBook 的结果归档）。证据库最大的病是只收成功案例。把「假设、主指标、预期样本量」在案例入库时就填好，结果出来后不管好坏都回填，库里才会有负结果。本站已落地一半：每条记录强制 7 字段、缺失显式标「未公开」并自动降级；「事前登记」表单留给付费版。</p>
+<p>第二个：<strong>统计引擎与展示分离</strong>（GrowthBook 的 gbstats 是独立 Python 包）。本站把计算放在 lib/evidence-core.js，页面只负责展示，t1 直接拿它和 statsmodels 对数。</p>
+<h2 id="s04">04 第一性原理 7 问</h2>
+<ol>
+<li><strong>客户真正买的是什么？</strong> 不是案例，是「改了以后大概能好多少、有多大把握」的判断。</li>
+<li><strong>一条证据的价值由什么决定？</strong> 可信度 × 与客户场景的相似度。可信度取决于方法（随机对照 &gt; 厂商 A/B &gt; 自述）和字段完整度。</li>
+<li><strong>为什么公开案例普遍偏乐观？</strong> 发布方多是工具厂商或代理，只发成功的；而且起点越差提升越大。</li>
+<li><strong>最小可信单位是什么？</strong> 一组「两组人数 + 两组转化数」。有了它就能复算；没有它，百分比只是一句话。</li>
+<li><strong>能不能不靠案例？</strong> 能：直接帮客户做实验。但立项前没有实验数据，外部证据仍是唯一依据。</li>
+<li><strong>哪些成本可以压到零？</strong> 统计复算、分级、导出引用句都能自动化（本站已做）；核验原始链接无法自动化，只能人工。</li>
+<li><strong>什么情况下这件事不值得做？</strong> 客户只要一个「行业平均提升」数字、不关心可信度时。这时证据库的差异化消失。</li>
+</ol>
+<p><strong>结论行动</strong>：先用本站把 49 条全部打上等级（已完成：A 1 / B 5 / C 42 / D 1）；下一步人工核验 B 级 5 条和 A 级 1 条的原始页面，补齐链接与日期；同时补 10 条负结果 / 无显著差异的公开实验，否则证据库只有一面。</p>
+<h2 id="s05">05 网站与工具</h2>
+<section id="tool" class="tool" aria-label="证据账本工具">
+<p class="lede">筛选、看等级、勾选后导出。点案例名看 7 个字段、降级理由和一句可直接贴进提案的引用。</p>
+<div class="filters">
+  <label>类别<select id="f-cat"><option value="">全部</option><option>产品改版</option><option>转化优化</option><option>注册流程</option><option>设计系统</option><option>无障碍</option></select></label>
+  <label>等级<select id="f-tier"><option value="">全部</option><option value="A">A 严格对照</option><option value="B">B 公开 A/B</option><option value="C">C 自述</option><option value="D">D 转引</option></select></label>
+  <label>最低完整度<select id="f-comp"><option value="0">不限</option><option value="40">40%</option><option value="60">60%</option><option value="80">80%</option></select></label>
+  <label class="grow">关键词<input id="f-q" type="search" placeholder="如：表单、logo、引导"></label>
+</div>
+<details class="thresholds"><summary>阈值（建议值，可改）</summary>
+  <label>「大幅提升」提示线 <input id="th-big" type="number" min="10" max="500" step="10" value="50"> %</label>
+  <label>最短测试天数 <input id="th-days" type="number" min="1" max="60" value="7"> 天</label>
+</details>
+<p id="count" class="count" role="status"></p>
+<div class="ledger-wrap">
+  <div class="tbl-scroll"><table id="ledger"><thead><tr><th scope="col"><span class="sr">选中</span></th><th scope="col">编号</th><th scope="col">案例</th><th scope="col">等级</th><th scope="col">完整度</th><th scope="col" title="指标各不相同，不能横向比较">最大单项数字</th></tr></thead><tbody></tbody></table></div>
+  <div id="detail" class="detail" aria-live="polite"><p class="muted">点左侧案例名查看详情。</p></div>
+</div>
+<p class="note">「最大单项数字」取对话里这条案例最大的一个百分比，指标各不相同（转化、跳出率、成本、会员数……），只用来提示数字有多夸张，不能拿来横向比较。</p>
+<div class="exports"><span id="picked">已选 0 条</span><button type="button" id="exp-csv">导出 CSV</button><button type="button" id="exp-md">导出 Markdown 引用</button><span class="muted">不勾选时导出当前筛选结果</span></div>
+<div class="calc-grid">
+  <div class="calc">
+    <h3>A/B 复算</h3>
+    <div class="ab-in"><label>对照人数<input id="ab-na" type="number" min="1" value="5000"></label><label>对照转化<input id="ab-ca" type="number" min="0" value="244"></label><label>实验人数<input id="ab-nb" type="number" min="1" value="5000"></label><label>实验转化<input id="ab-cb" type="number" min="0" value="272"></label></div>
+    <p class="presets">示例（人数为假设）：<button type="button" class="preset" data-p="5000,244,5000,272">Fontana +11%</button><button type="button" class="preset" data-p="800,41,800,82">BetterWorld 翻倍</button><button type="button" class="preset" data-p="1500,21,1500,197">TheHOTH</button></p>
+    <button type="button" id="ab-run">复算</button>
+    <div id="ab-out" aria-live="polite"></div>
+  </div>
+  <div class="calc">
+    <h3>样本量</h3>
+    <label>基线转化率（%）<input id="n-base" type="number" min="0.1" max="99" step="0.1" value="5"></label>
+    <label>想测出的相对提升（%）<input id="n-lift" type="number" min="1" max="500" value="10"></label>
+    <button type="button" id="n-run">计算</button>
+    <p id="n-out" class="verdict" aria-live="polite"></p>
+  </div>
+</div>
+<details class="addcase"><summary>加一条自己的案例（只存在本机浏览器）</summary>
+<form id="add-form">
+  <label>案例名 *<input name="name" required></label>
+  <label>类别<select name="cat"><option>产品改版</option><option>转化优化</option><option>注册流程</option><option>设计系统</option><option>无障碍</option></select></label>
+  <label>来源类型<select name="cls"><option value="SELF">企业自述</option><option value="AB">厂商/代理发布的 A/B</option><option value="RCT">严格对照</option><option value="AGG">汇总转引</option></select></label>
+  <label>原问题<input name="problem"></label><label>设计改变<input name="change"></label><label>实验方法<input name="method"></label>
+  <label>样本量<input name="n"></label><label>效果指标 *<input name="metric" required></label><label>时间范围<input name="time"></label><label>干扰因素<input name="confound"></label>
+  <label>最大单项提升 %<input name="maxLift" type="number" step="0.1"></label><label class="chk"><input name="multi" type="checkbox"> 同期有多项改动</label>
+  <button type="submit">加入账本</button> <span id="add-msg" role="status"></span>
+</form></details>
+</section>
+
+<ul>
+<li>页面：本站首页。交互工具在 #tool：证据账本（筛选、分级、勾选导出 CSV / Markdown）+ A/B 复算器 + 样本量计算器 + 自建案例（保存在本机浏览器）。</li>
+<li>计算核心：lib/evidence-core.js（零依赖），数据：data/cases.js。</li>
+<li>视觉：「医学期刊·系统综述版」——纯白纸、期刊酒红、炭黑、细栏线、双栏正文、森林图式的效果区间。</li>
+<li>插图 3 张为 AI 生成（media/*-ai.jpg，页面内嵌压缩版 assets/img-data.js），每张都标了「AI 生成」。</li>
+</ul>
+<h2 id="s06">06 100 倍放大（只分析，不改代码）</h2>
+<table>
+<thead>
+<tr>
+<th>放大方向</th>
+<th>现在</th>
+<th>100 倍时的样子</th>
+<th>卡点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>条目数</td>
+<td>49 条</td>
+<td>5,000 条，按行业 / 指标 / 页面类型检索</td>
+<td>人工核验成本线性增长；需要众包或发布方直接提交</td>
+</tr>
+<tr>
+<td>可信度</td>
+<td>42 条自述</td>
+<td>每条附原始链接、存档快照、发布日期</td>
+<td>原页面会下线，需要 Zotero 式快照</td>
+</tr>
+<tr>
+<td>计算</td>
+<td>单次 A/B 复算</td>
+<td>同类改动元分析，给出「预期效果区间」</td>
+<td>大多数案例没有原始计数，无法合并</td>
+</tr>
+<tr>
+<td>负结果</td>
+<td>0 条</td>
+<td>与成功案例同比例</td>
+<td>没人愿意公开失败；需要匿名提交机制</td>
+</tr>
+<tr>
+<td>客户回填</td>
+<td>无</td>
+<td>客户上线后结果回流，校准预测</td>
+<td>数据保密协议</td>
+</tr>
+<tr>
+<td>自动化</td>
+<td>手工录入</td>
+<td>AI 从案例页抽 7 字段，人工只审</td>
+<td>抽取错误会被放大；需要双人审核抽样</td>
+</tr>
+</tbody>
+</table>
+<h2 id="s07">07 20 项风险（对照 HMI 主线）</h2>
+<p>用户主线是游戏交互 → 汽车 HMI / 智能座舱。这个方向和主线的关系：方法论可迁移（证据分级、实验设计），但案例领域（电商 / SaaS）与座舱不同。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>风险</th>
+<th>对 HMI 主线的影响</th>
+<th>应对</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>把未核验数据当事实转发</td>
+<td>损害作品集可信度</td>
+<td>导出句强制带来源类型</td>
+</tr>
+<tr>
+<td>2</td>
+<td>电商案例迁移到座舱</td>
+<td>座舱看的是分心、任务时长，不是转化</td>
+<td>增加「HMI 指标」类别，另起一库</td>
+</tr>
+<tr>
+<td>3</td>
+<td>投入时间挤占 HMI 作品集</td>
+<td>直接拖慢主线</td>
+<td>每周上限 3 小时（建议值）</td>
+</tr>
+<tr>
+<td>4</td>
+<td>厂商利益相关（如无障碍浮层厂商的案例）</td>
+<td>无</td>
+<td>标注利益相关</td>
+</tr>
+<tr>
+<td>5</td>
+<td>原始页面下线</td>
+<td>引用失效</td>
+<td>快照存档</td>
+</tr>
+<tr>
+<td>6</td>
+<td>统计误读（p 值当效果大小）</td>
+<td>面试被问倒</td>
+<td>页面同时给区间和功效</td>
+</tr>
+<tr>
+<td>7</td>
+<td>样本量不公开就降级，可能低估真实好案例</td>
+<td>无</td>
+<td>降级理由可见，允许人工覆写</td>
+</tr>
+<tr>
+<td>8</td>
+<td>法律：转载案例页图文</td>
+<td>侵权</td>
+<td>只摘数字与事实，不转载图文</td>
+</tr>
+<tr>
+<td>9</td>
+<td>隐私：客户回填数据</td>
+<td>合规</td>
+<td>只收汇总计数</td>
+</tr>
+<tr>
+<td>10</td>
+<td>证据库只在中文圈传播，海外案例更新慢</td>
+<td>无</td>
+<td>订阅 VWO / Optimizely 案例更新</td>
+</tr>
+<tr>
+<td>11</td>
+<td>座舱领域公开实验极少</td>
+<td>迁移价值有限</td>
+<td>改收 NHTSA / ISO 15007 等驾驶分心研究（推断可行）</td>
+</tr>
+<tr>
+<td>12</td>
+<td>定价无人买单</td>
+<td>收入为零</td>
+<td>7 天验证阈值</td>
+</tr>
+<tr>
+<td>13</td>
+<td>与成熟平台（Baymard、GoodUI）竞争</td>
+<td>差异化不足</td>
+<td>主打「可信度标注 + 复算」</td>
+</tr>
+<tr>
+<td>14</td>
+<td>工具算错</td>
+<td>误导决策</td>
+<td>t1 与 statsmodels 对数</td>
+</tr>
+<tr>
+<td>15</td>
+<td>用户把 C 级当 A 级用</td>
+<td>误导</td>
+<td>颜色和文字双重标注等级</td>
+</tr>
+<tr>
+<td>16</td>
+<td>数据录入错误</td>
+<td>误导</td>
+<td>双人抽检</td>
+</tr>
+<tr>
+<td>17</td>
+<td>更新停滞</td>
+<td>资产贬值</td>
+<td>每月补 5 条（建议值）</td>
+</tr>
+<tr>
+<td>18</td>
+<td>只收成功案例</td>
+<td>幸存者偏差</td>
+<td>负结果配额</td>
+</tr>
+<tr>
+<td>19</td>
+<td>面试官认为与 HMI 无关</td>
+<td>作品集失焦</td>
+<td>作品集中只作为「方法论」一页</td>
+</tr>
+<tr>
+<td>20</td>
+<td>网站依赖外部 CDN</td>
+<td>打不开</td>
+<td>零外部请求（t5 验证）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="s08">08 心智模型</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>模型</th>
+<th>在这件事上的用法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>证据金字塔</td>
+<td>随机对照 &gt; 厂商 A/B &gt; 自述 &gt; 转引，直接变成 A–D</td>
+</tr>
+<tr>
+<td>2</td>
+<td>幸存者偏差</td>
+<td>公开案例几乎都是成功的</td>
+</tr>
+<tr>
+<td>3</td>
+<td>均值回归</td>
+<td>起点特别差的页面，改什么都会变好</td>
+</tr>
+<tr>
+<td>4</td>
+<td>基础比率</td>
+<td>先问「同类改动通常提升多少」，再看单个案例</td>
+</tr>
+<tr>
+<td>5</td>
+<td>统计功效</td>
+<td>小样本测出的大提升，多半被夸大（赢家诅咒）</td>
+</tr>
+<tr>
+<td>6</td>
+<td>激励分析</td>
+<td>发布方卖工具还是卖服务</td>
+</tr>
+<tr>
+<td>7</td>
+<td>可证伪性</td>
+<td>没有样本量的说法无法被证伪</td>
+</tr>
+<tr>
+<td>8</td>
+<td>奥卡姆剃刀</td>
+<td>多项改动同时发生时，不要把功劳归给设计</td>
+</tr>
+<tr>
+<td>9</td>
+<td>古德哈特定律</td>
+<td>优化点击率可能伤害最终注册（Heatseeker、Everlove）</td>
+</tr>
+<tr>
+<td>10</td>
+<td>二阶效应</td>
+<td>缩短引导提升完成率，却在付费墙处掉 18%</td>
+</tr>
+<tr>
+<td>11</td>
+<td>逆向思维</td>
+<td>先找「哪种情况这条证据不适用」</td>
+</tr>
+<tr>
+<td>12</td>
+<td>能力圈</td>
+<td>电商经验不自动适用于座舱</td>
+</tr>
+<tr>
+<td>13</td>
+<td>复利</td>
+<td>结构化字段让每条新案例都可被检索和比较</td>
+</tr>
+<tr>
+<td>14</td>
+<td>最小可行产品</td>
+<td>先做账本，不先做平台</td>
+</tr>
+<tr>
+<td>15</td>
+<td>贝叶斯更新</td>
+<td>新证据按等级加权，而不是覆盖旧判断</td>
+</tr>
+<tr>
+<td>16</td>
+<td>地图不是疆域</td>
+<td>百分比不是用户行为本身</td>
+</tr>
+<tr>
+<td>17</td>
+<td>安全边际</td>
+<td>引用时取区间下限</td>
+</tr>
+<tr>
+<td>18</td>
+<td>帕累托</td>
+<td>6 条 A/B 级证据比 42 条自述更有用</td>
+</tr>
+<tr>
+<td>19</td>
+<td>反脆弱</td>
+<td>负结果入库让库更可信</td>
+</tr>
+<tr>
+<td>20</td>
+<td>信号与噪声</td>
+<td>样本量决定能不能把信号从噪声里分出来</td>
+</tr>
+</tbody>
+</table>
+<p>额外模型：<strong>赢家诅咒</strong>（被挑出来发布的实验，效果估计系统性偏高）；<strong>辛普森悖论</strong>（多国合并的 Avon 案例，分国可能方向相反）；<strong>新奇效应</strong>（改版初期提升会衰减，测试时长 &lt; 2 周时尤其要警惕）。</p>
+<h2 id="s09">09 5 轮去 AI 味</h2>
+<p>详见 iterations/ROUND_LOG.md。</p>
+<ul>
+<li>R1：缺失字段的灰字对比度不够</li>
+<li>R2：A/B 复算结果表被正文表格样式「污染」，样本量输入框后的「%」单独掉到下一行</li>
+<li>R3：「最大单项提升」一列把不同指标放在同一把尺子上比</li>
+<li>R4：「森林图」插图四角画了松树</li>
+<li>R5：仓库评分卡的分数条溢出画布；仓库表「状态」一列一字一行；工具详情区首屏一大片空白</li>
+</ul>
+<h2 id="verify">10 验证</h2>
+<table>
+<thead>
+<tr>
+<th>检查</th>
+<th>结果</th>
+<th>记录</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>t1 计算核心 + 页面端到端（本地 Chromium）</td>
+<td>30/30</td>
+<td>trials/t1_result.json</td>
+</tr>
+<tr>
+<td>t3 Top 3 实测</td>
+<td>GrowthBook 实测通过 / statsmodels 实测通过 / axe-core 实测通过</td>
+<td>trials/t3_stats_result.json、trials/t5_result.json</td>
+</tr>
+<tr>
+<td>t5 页面检查（本地）：axe WCAG 2.1 AA 违规 0；390px 横向溢出 无（390）；脚本错误 0；对外请求 0</td>
+<td>通过</td>
+<td>trials/t5_result.json</td>
+</tr>
+</tbody>
+</table>
+<h2>需要你本人确认</h2>
+<ul>
+<li>是否逐条打开 E01–E49 原始案例页核验（本站未做，全部标未独立核验）</li>
+<li>定价阶梯全部是建议值，是否要做付费版</li>
+<li>是否把证据库公开传播（含厂商名称与数字）</li>
+<li>是否另起一个 HMI / 驾驶分心证据库，与主线对齐</li>
+</ul>
+</article>
+<aside class="plates" aria-label="插图">
+  <figure><img data-img="forest" alt="插图：手绘风格的森林图，横线表示区间（AI 生成）" width="960" height="720" ><figcaption>图 2　森林图示意（<span class="ai">AI 生成</span>，不含真实数据）</figcaption></figure>
+  <figure><img data-img="desk" alt="插图：桌面上的案例打印稿、红笔批注和档案盒（AI 生成）" width="960" height="720"><figcaption>图 4　案例核验桌面（<span class="ai">AI 生成</span>）</figcaption></figure>
+</aside>
+</main>
+<footer class="foot"><p>代码 MIT 许可。案例数据转录自用户 Grok 对话，版权归原发布方；本站只摘录事实与数字，引用前请附原始链接。<a href="report.md">report.md</a> · <a href="iterations/ROUND_LOG.md">ROUND_LOG</a> · <a href="https://github.com/wulinjun007/chat-03-ux-evidence-ledger">GitHub</a></p></footer>
+<script src="assets/img-data.js"></script>
+<script>document.querySelectorAll('img[data-img]').forEach(function(i){var s=window.IMG&&window.IMG[i.dataset.img];if(s)i.src=s;});</script>
+<script src="lib/evidence-core.js"></script>
+<script src="data/cases.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>改版证据账本 · 产品改版 / 转化 / 注册 / 设计系统 / 无障碍案例证据库</title>
+<meta name="description" content="49 条公开改版案例按 7 字段结构化、A–D 分级，附 A/B 复算器与样本量计算器。数据来自用户 Grok 对话，未独立核验。">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#tool">跳到工具</a>
+<header class="mast">
+  <div class="mast-top"><span>第 1 卷 · 第 3 期</span><span>2026 年 12 月 17 日</span><span>对话 03</span></div>
+  <h1>改版证据账本</h1>
+  <p class="mast-sub">产品改版、转化率、注册流程、设计系统与无障碍改造的公开案例：逐条拆字段、分等级、可复算</p>
+  <nav class="toc" aria-label="目录"><a href="#s01">01 方案</a><a href="#s02">02 AI 思维</a><a href="#s03">03 仓库</a><a href="#s04">04 第一性</a><a href="#tool">05 工具</a><a href="#s06">06 放大</a><a href="#s07">07 风险</a><a href="#s08">08 模型</a><a href="#s09">09 去 AI 味</a><a href="#verify">10 验证</a></nav>
+</header>
+<main>
+<section class="abstract" aria-label="摘要">
+  <div class="abs-text">
+    <h2 class="kicker">摘要</h2>
+    <p><b>背景</b>　做改版提案时，常被问「别人改了提升多少」。公开案例很多，可信度差别很大。</p>
+    <p><b>材料</b>　用户 Grok 对话整理的 49 条有前后数据的案例（全部未独立核验）。</p>
+    <p><b>方法</b>　每条拆成 7 个字段；按来源类型分 A–D 四级，缺样本量、测试过短自动降级；提供 A/B 复算与样本量计算。</p>
+    <p><b>结果</b>　A 级 1 条、B 级 5 条、C 级 42 条、D 级 1 条。42 条只有企业或代理自述。基线 5% 想测出相对 +10%，每组要 31,218 人。</p>
+    <p><b>结论</b>　大多数「+50% 以上」的案例只能当灵感，不能当预期。</p>
+  </div>
+  <figure class="hero"><img data-img="hero" alt="插图：放大镜压在两张网页线框图上，旁边有直尺和卡片（AI 生成）" width="960" height="540"><figcaption>图 1　改版前后对照（<span class="ai">AI 生成</span>）</figcaption></figure>
+</section>
+<article class="paper">
+{{BODY}}
+</article>
+<aside class="plates" aria-label="插图">
+  <figure><img data-img="forest" alt="插图：手绘风格的森林图，横线表示区间（AI 生成）" width="960" height="720" ><figcaption>图 2　森林图示意（<span class="ai">AI 生成</span>，不含真实数据）</figcaption></figure>
+  <figure><img data-img="desk" alt="插图：桌面上的案例打印稿、红笔批注和档案盒（AI 生成）" width="960" height="720"><figcaption>图 4　案例核验桌面（<span class="ai">AI 生成</span>）</figcaption></figure>
+</aside>
+</main>
+<footer class="foot"><p>代码 MIT 许可。案例数据转录自用户 Grok 对话，版权归原发布方；本站只摘录事实与数字，引用前请附原始链接。<a href="report.md">report.md</a> · <a href="iterations/ROUND_LOG.md">ROUND_LOG</a> · <a href="https://github.com/wulinjun007/chat-03-ux-evidence-ledger">GitHub</a></p></footer>
+<script src="assets/img-data.js"></script>
+<script>document.querySelectorAll('img[data-img]').forEach(function(i){var s=window.IMG&&window.IMG[i.dataset.img];if(s)i.src=s;});</script>
+<script src="lib/evidence-core.js"></script>
+<script src="data/cases.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
